@@ -1,0 +1,43 @@
+{
+  "app-id": "io.github.mraurevox.forge",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "49",
+  "sdk": "org.gnome.Sdk",
+  "command": "mraurevox-forge",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=home",
+    "--filesystem=xdg-config/Mr-Aurevo-X:create",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "modules": [
+    {
+      "name": "forge",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -d ${FLATPAK_DEST}/share/forge ${FLATPAK_DEST}/share/suite_common",
+        "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/forge/",
+        "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
+        "install -Dm755 packaging/flatpak/mraurevox-forge.in ${FLATPAK_DEST}/bin/mraurevox-forge",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.forge.desktop ${FLATPAK_DEST}/share/applications/io.github.mraurevox.forge.desktop",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.forge.metainfo.xml ${FLATPAK_DEST}/share/metainfo/io.github.mraurevox.forge.metainfo.xml",
+        "install -Dm644 packaging/flatpak/io.github.mraurevox.forge.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.mraurevox.forge.png"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "."
+        },
+        {
+          "type": "dir",
+          "path": "../../infra/suite_common",
+          "dest": "suite_common"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PYTHONPATH="/app/share/forge:/app/share/suite_common${PYTHONPATH:+:$PYTHONPATH}"
+cd /app/share/forge
+exec python3 /app/share/forge/main.py "$@"

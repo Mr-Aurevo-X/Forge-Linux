@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mraurevox.forge</id>
+  <name>Forge</name>
+  <summary>Extract zip and tar archives</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description><p>Extract zip and tar archives. Private Mr-Aurevo-X build with Uni-UI.</p></description>
+  <launchable type="desktop-id">io.github.mraurevox.forge.desktop</launchable>
+  <developer_name>Mr-Aurevo-X</developer_name>
+  <content_rating type="oars-1.1"/>
+</component>
