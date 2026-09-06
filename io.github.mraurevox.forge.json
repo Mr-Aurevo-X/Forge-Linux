@@ -19,6 +19,7 @@
       "name": "forge",
       "buildsystem": "simple",
       "build-commands": [
+        "find . -type d -name __pycache__ -prune -exec rm -rf {} +",
         "install -d ${FLATPAK_DEST}/share/forge ${FLATPAK_DEST}/share/suite_common",
         "cp -a main.py VERSION core ui ui_kit ${FLATPAK_DEST}/share/forge/",
         "cp -a suite_common/. ${FLATPAK_DEST}/share/suite_common/",
