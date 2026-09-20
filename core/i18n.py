@@ -5,11 +5,31 @@ from suite_common.i18n_base import set_language as _set, language as _lang, t as
 _STRINGS: dict[str, dict[str, str]] = {
     "page_main": {"fr": "Accueil", "en": "Home"},
     "page_extract": {"fr": "Extraire", "en": "Extract"},
-    "page_sync": {"fr": "Synchroniser", "en": "Sync"},
-    "page_hub": {"fr": "Hub", "en": "Hub"},
-    "page_saves": {"fr": "Sauvegardes", "en": "Saves"},
-    "page_mods": {"fr": "Mods", "en": "Mods"},
-
+    "page_split": {"fr": "Découper", "en": "Split"},
+    "split_intro": {
+        "fr": "Découpe un gros fichier en morceaux de 1 GiB (Shardrift).",
+        "en": "Split a large file into 1 GiB chunks (Shardrift).",
+    },
+    "file": {"fr": "Fichier", "en": "File"},
+    "destination": {"fr": "Destination", "en": "Destination"},
+    "not_selected": {"fr": "Non sélectionné", "en": "Not selected"},
+    "browse": {"fr": "Parcourir", "en": "Browse"},
+    "split": {"fr": "Découper", "en": "Split"},
+    "pick_both": {"fr": "Sélectionnez fichier et destination.", "en": "Select file and destination."},
+    "split_done": {"fr": "{count} parties créées dans {path}", "en": "{count} parts created in {path}"},
+    "page_hash": {"fr": "Intégrité", "en": "Integrity"},
+    "hash_intro": {
+        "fr": "Calcule et vérifie des empreintes SHA-256 (Hashbrand).",
+        "en": "Compute and verify SHA-256 checksums (Hashbrand).",
+    },
+    "compute": {"fr": "Calculer", "en": "Compute"},
+    "verify": {"fr": "Vérifier", "en": "Verify"},
+    "pick_file": {"fr": "Sélectionnez un fichier.", "en": "Select a file first."},
+    "need_expected": {"fr": "Entrez le hash attendu.", "en": "Enter the expected hash."},
+    "expected_placeholder": {"fr": "sha256 attendu (optionnel)", "en": "expected sha256 (optional)"},
+    "digest": {"fr": "SHA-256 : {digest}", "en": "SHA-256: {digest}"},
+    "match": {"fr": "✓ Correspond — {digest}", "en": "✓ Match — {digest}"},
+    "mismatch": {"fr": "✗ Ne correspond pas — {digest}", "en": "✗ Mismatch — {digest}"},
 }
 
 
@@ -24,7 +44,7 @@ def language() -> str:
 def t(key: str, **kwargs: object) -> str:
     code = _lang()
     entry = _STRINGS.get(key, {})
-    if key in entry:
+    if entry:
         text = entry.get(code) or entry.get("fr") or key
         return text.format(**kwargs) if kwargs else text
     return _t(key, **kwargs)

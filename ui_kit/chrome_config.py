@@ -1,22 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from __future__ import annotations
 from pathlib import Path
-from ui_kit.donation_urls import DONATE_DISCORD, DONATE_PAYPAL, DONATE_REVOLUT
+from ui_kit.donation_urls import DONATE_DISCORD
 
 APP_NAME = "Forge"
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 CONFIG_APP_ID = "linux-flatpak-forge"
 UI_LANGUAGE = "fr"
 
 DONATE_URLS = {
     "discord": DONATE_DISCORD,
-    "revolut": DONATE_REVOLUT,
-    "paypal": DONATE_PAYPAL,
 }
 
 DONATE_MESSAGE = {
-    "fr": "Apps Mr-Aurevo-X gratuites. Soutien optionnel via Discord, Revolut ou PayPal.",
-    "en": "Mr-Aurevo-X apps are free. Optional support via Discord, Revolut, or PayPal.",
+    "fr": "Apps Mr-Aurevo-X gratuites. Soutien optionnel : Discord ou crypto (onglet Soutien).",
+    "en": "Mr-Aurevo-X apps are free. Optional support: Discord or crypto (Support tab).",
 }
 
 _KIT_ROOT = Path(__file__).resolve().parent
