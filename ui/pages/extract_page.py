@@ -23,25 +23,25 @@ class ExtractPage(Gtk.Box):
         self.set_margin_end(16)
 
         intro = Gtk.Label(
-            label="Extract zip and tar archives. 7z support planned in a later release."
+            label=i18n.t("extract_intro")
         )
         intro.set_wrap(True)
         intro.set_xalign(0)
         self.append(intro)
 
-        self._archive_row = self._path_row("Archive", self._pick_archive)
-        self._destination_row = self._path_row("Destination", self._pick_destination)
+        self._archive_row = self._path_row(i18n.t("archive"), self._pick_archive)
+        self._destination_row = self._path_row(i18n.t("destination"), self._pick_destination)
         self.append(self._archive_row)
         self.append(self._destination_row)
 
         actions = Gtk.Box(spacing=12)
-        extract_btn = Gtk.Button(label="Extract")
+        extract_btn = Gtk.Button(label=i18n.t("extract"))
         extract_btn.add_css_class("suggested-action")
         extract_btn.connect("clicked", self._on_extract)
         actions.append(extract_btn)
         self.append(actions)
 
-        self._status = Gtk.Label(label="Choose an archive and a destination.")
+        self._status = Gtk.Label(label=i18n.t("extract_hint"))
         self._status.set_wrap(True)
         self._status.set_xalign(0)
         self._status.add_css_class("dim-label")
@@ -52,8 +52,8 @@ class ExtractPage(Gtk.Box):
         self.append(self._spinner)
 
     def _path_row(self, title: str, callback) -> Adw.ActionRow:
-        row = Adw.ActionRow(title=title, subtitle="Not selected")
-        button = Gtk.Button(label="Browse")
+        row = Adw.ActionRow(title=title, subtitle=i18n.t("not_selected"))
+        button = Gtk.Button(label=i18n.t("browse"))
         button.connect("clicked", callback)
         row.add_suffix(button)
         row.set_activatable(False)
@@ -67,7 +67,7 @@ class ExtractPage(Gtk.Box):
 
     def _on_archive_path(self, path: Path) -> None:
         if not path.is_file() or not is_supported_archive(path):
-            self._set_status("Unsupported or missing archive file.")
+            self._set_status(i18n.t("unsupported_archive"))
             return
         self._archive_path = path
         self._archive_row.set_subtitle(str(path))
@@ -78,7 +78,7 @@ class ExtractPage(Gtk.Box):
 
     def _on_extract(self, _button: Gtk.Button) -> None:
         if not self._archive_path or not self._destination_path:
-            self._set_status("Select both archive and destination first.")
+            self._set_status(i18n.t("extract_need_both"))
             return
         self._spinner.set_visible(True)
         self._spinner.start()
@@ -90,14 +90,14 @@ class ExtractPage(Gtk.Box):
                 extract_archive(archive, destination)
                 return True
             except Exception as exc:  # noqa: BLE001
-                GLib.idle_add(self._set_status, f"Error: {exc}")
+                GLib.idle_add(self._set_status, i18n.t("extract_error", message=str(exc)))
                 return False
 
         def done(success: bool) -> None:
             self._spinner.stop()
             self._spinner.set_visible(False)
             if success:
-                self._set_status(f"Extracted to {destination}")
+                self._set_status(i18n.t("extracted_to", path=str(destination)))
 
         def thread_main() -> None:
             ok = work()
