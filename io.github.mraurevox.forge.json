@@ -11,8 +11,7 @@
     "--socket=wayland",
     "--device=dri",
     "--filesystem=home",
-    "--filesystem=xdg-config/Mr-Aurevo-X:create",
-    "--talk-name=org.freedesktop.Flatpak"
+    "--filesystem=xdg-config/Mr-Aurevo-X:create"
   ],
   "modules": [
     {
