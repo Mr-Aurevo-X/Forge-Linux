@@ -1,5 +1,7 @@
 # Forge
 
+> **Beta** — this app is still in beta: expect bugs and changes. Please report issues.
+
 Extract archives, split large files and check SHA-256 checksums.
 
 [![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/Forge-Linux?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/Forge-Linux/releases)
