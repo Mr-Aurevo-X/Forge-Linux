@@ -64,9 +64,14 @@ class SplitPage(Gtk.Box):
             self._status.set_text(i18n.t("pick_both"))
             return
 
+        source, dest = self._source, self._dest
+
         def work() -> str:
-            parts = split_file(self._source, self._dest)
-            return i18n.t("split_done", count=len(parts), path=str(self._dest))
+            try:
+                parts = split_file(source, dest)
+            except OSError as exc:
+                return f"Error: {exc}"
+            return i18n.t("split_done", count=len(parts), path=str(dest))
 
         def done(message: str) -> None:
             self._status.set_text(message)

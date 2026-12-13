@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 import tarfile
 import zipfile
 from pathlib import Path
@@ -36,14 +37,13 @@ def extract_archive(archive: Path, destination: Path) -> None:
     if name.endswith(".zip"):
         with zipfile.ZipFile(archive) as archive_file:
             for member in archive_file.namelist():
-                info = archive_file.getinfo(member)
                 target = _safe_destination(destination, member)
                 if member.endswith("/"):
                     target.mkdir(parents=True, exist_ok=True)
                 else:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with archive_file.open(member) as src, target.open("wb") as dst:
-                        dst.write(src.read())
+                        shutil.copyfileobj(src, dst, 1024 * 1024)
         return
 
     if name.endswith((".tar", ".tar.gz", ".tgz", ".tar.xz", ".txz")):

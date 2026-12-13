@@ -7,7 +7,7 @@ from pathlib import Path
 from gi.repository import Adw, GLib, Gtk
 
 from core import i18n
-from core.hasher import sha256_file, verify_file
+from core.hasher import digest_matches, sha256_file
 from suite_common.compat import open_file
 
 
@@ -83,11 +83,14 @@ class HashPage(Gtk.Box):
         self._spinner.start()
 
         def work() -> str:
-            digest = sha256_file(path)
-            if mode == "verify":
-                ok = verify_file(path, expected)
-                return i18n.t("match" if ok else "mismatch", digest=digest)
-            return i18n.t("digest", digest=digest)
+            try:
+                digest = sha256_file(path)
+                if mode == "verify":
+                    ok = digest_matches(digest, expected)
+                    return i18n.t("match" if ok else "mismatch", digest=digest)
+                return i18n.t("digest", digest=digest)
+            except (OSError, ValueError) as exc:
+                return f"Error: {exc}"
 
         def done(message: str) -> None:
             self._spinner.stop()
