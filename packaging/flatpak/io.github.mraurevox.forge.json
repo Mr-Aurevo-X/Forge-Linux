@@ -30,12 +30,14 @@
       "sources": [
         {
           "type": "dir",
-          "path": "."
-        },
-        {
-          "type": "dir",
-          "path": "../../infra/suite_common",
-          "dest": "suite_common"
+          "path": "../..",
+          "skip": [
+            "dist",
+            ".git",
+            ".flatpak-builder",
+            "tests",
+            ".pytest_cache"
+          ]
         }
       ]
     }
