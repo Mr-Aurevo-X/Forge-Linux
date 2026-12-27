@@ -8,6 +8,10 @@ Extract archives, split large files and check SHA-256 checksums.
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20%7C%20Flatpak-informational?style=flat-square)
 
+![Forge: main window](docs/screenshots/forge.png)
+
+*Main window. Example screenshot: all the data shown is made up, nothing in it is real.*
+
 ## Features
 
 - Extracts zip and tar archives (tar.gz, tar.xz, tar.bz2), with protection against paths that escape the destination folder.
